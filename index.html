@@ -292,7 +292,7 @@ a { color:inherit; text-decoration:none }
 }
 
 .pcard-info { padding:14px 2px 4px }
-.pcard-name { font-size:13px; color:var(--fg); line-height:1.4; margin-bottom:7px }
+.pcard-name { font-size:13px; color:var(--fg); line-height:1.4; margin-bottom:7px; min-height:2.8em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
 .pcard-prices { display:flex; align-items:baseline; gap:7px; margin-bottom:3px }
 .price-old { font-size:11px; color:var(--fg-soft); text-decoration:line-through }
 .price-now { font-size:14px; font-weight:500; color:var(--fg); font-variant-numeric:tabular-nums }
@@ -891,6 +891,7 @@ a { color:inherit; text-decoration:none }
   </div>
 </footer>
 
+<script src="/js/store.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1080,10 +1081,19 @@ a { color:inherit; text-decoration:none }
         return;
       }
       hintEl.style.color = '';
+      if (window.MacedoCart && currentProduct) {
+        const preco = parseFloat(currentProduct.price.replace('R$ ', '').replace(/\./g, '').replace(',', '.'));
+        window.MacedoCart.addItem({
+          id: currentProduct.name.replace(/\s+/g, '-').toLowerCase(),
+          nome: currentProduct.name,
+          preco: preco,
+          imagem: currentProduct.img,
+          tamanho: selectedSize,
+        });
+        if (window.MacedoToast) window.MacedoToast('Adicionado à sacola ✓');
+      }
       addBtn.textContent = 'Adicionado ✓';
       addBtn.disabled = true;
-      const cartCount = document.querySelector('.cart-count');
-      if (cartCount) cartCount.textContent = String(parseInt(cartCount.textContent, 10) + 1);
       setTimeout(close, 900);
     });
 

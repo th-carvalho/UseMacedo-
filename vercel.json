@@ -16,7 +16,7 @@
         {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://viacep.com.br https://api.superfrete.com https://sandbox.superfrete.com; frame-src 'none'; object-src 'none'; base-uri 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://viacep.com.br https://api.superfrete.com https://sandbox.superfrete.com https://crm-varejo-roupas-backend.vercel.app; frame-src 'none'; object-src 'none'; base-uri 'self';"
         }
       ]
     }
